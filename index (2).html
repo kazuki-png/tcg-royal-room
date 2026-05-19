@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TCG Royal — Reservation-only Pokémon &amp; ONE PIECE Slabs, Roppongi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0805;
+    --bg-2: #110d08;
+    --bg-3: #1a140c;
+    --gold: #c9a961;
+    --gold-bright: #e6c988;
+    --gold-deep: #8a7239;
+    --gold-line: rgba(201, 169, 97, 0.22);
+    --gold-line-strong: rgba(201, 169, 97, 0.45);
+    --ivory: #e8dfc9;
+    --ivory-dim: #a89e87;
+    --display: 'Cinzel', 'Cormorant Garamond', serif;
+    --serif: 'Cormorant Garamond', 'EB Garamond', serif;
+    --body: 'EB Garamond', 'Cormorant Garamond', serif;
+    --jp-display: 'Shippori Mincho', 'Noto Serif JP', serif;
+    --jp-body: 'Noto Serif JP', 'Shippori Mincho', serif;
+  }
+
+  /* When the user picks Japanese we override font stacks
+     so kanji/kana render in proper Japanese serifs */
+  html[lang="ja"] {
+    --display: 'Shippori Mincho', 'Noto Serif JP', serif;
+    --serif: 'Noto Serif JP', 'Shippori Mincho', serif;
+    --body: 'Noto Serif JP', 'Shippori Mincho', serif;
+  }
+  html[lang="ja"] body { font-size: 17px; line-height: 1.85; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 169, 97, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(138, 114, 57, 0.06), transparent 60%);
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none; opacity: 0.06; z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--gold); color: var(--bg); }
+
+  /* Hide/show by language: any element tagged data-en is for English,
+     data-ja for Japanese. The html[lang] attribute toggles them. */
+  html[lang="en"] [data-ja] { display: none !important; }
+  html[lang="ja"] [data-en] { display: none !important; }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 18px 32px;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 16px;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 8, 5, 0.78);
+    border-bottom: 1px solid var(--gold-line);
+  }
+
+  /* Language toggle - top left */
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--gold-line-strong);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--ivory-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+  .lang-toggle button + button { border-left: 1px solid var(--gold-line); }
+  .lang-toggle button:hover { color: var(--gold-bright); }
+  .lang-toggle button.active {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .nav-brand-center {
+    text-align: center;
+  }
+  .nav-mark {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.42em;
+    color: var(--gold); text-transform: uppercase;
+    cursor: pointer; background: none; border: none;
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 0.28em;
+    color: var(--ivory-dim); text-decoration: none; text-transform: uppercase;
+    transition: color 0.4s ease; position: relative; cursor: pointer;
+    background: none; border: none;
+  }
+  /* In JA mode the nav links switch to Japanese serif but keep their layout */
+  html[lang="ja"] .nav-links a {
+    font-family: var(--jp-display);
+    letter-spacing: 0.18em;
+    font-size: 12px;
+  }
+  .nav-links a:hover { color: var(--gold-bright); }
+  .nav-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--bg); background: var(--gold);
+    padding: 9px 18px; transition: background 0.4s ease;
+    border: none; cursor: pointer; white-space: nowrap;
+  }
+  html[lang="ja"] .nav-cta {
+    font-family: var(--jp-display);
+    letter-spacing: 0.14em;
+    font-size: 12px;
+  }
+  .nav-cta:hover { background: var(--gold-bright); }
+
+  /* Mobile menu button */
+  .mobile-menu-btn {
+    display: none;
+    background: none; border: 1px solid var(--gold-line-strong);
+    color: var(--gold); width: 36px; height: 36px;
+    font-size: 16px; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 140px 24px 100px; position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(10, 8, 5, 0.88) 0%, rgba(10, 8, 5, 0.72) 35%, rgba(10, 8, 5, 0.78) 70%, rgba(10, 8, 5, 0.95) 100%),
+      url('tokyo-tower.jpg');
+    background-size: cover; background-position: center center;
+    background-attachment: fixed; background-repeat: no-repeat;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 50%, transparent 0%, rgba(10, 8, 5, 0.35) 65%, rgba(10, 8, 5, 0.7) 100%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-family: var(--display); font-size: 11px; letter-spacing: 0.5em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 32px; display: flex; align-items: center; gap: 16px;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.85);
+    flex-wrap: wrap; justify-content: center;
+  }
+  html[lang="ja"] .hero-eyebrow {
+    letter-spacing: 0.3em; font-size: 13px; text-transform: none;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--gold-line-strong); flex-shrink: 0;
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(42px, 8vw, 116px); line-height: 1.0; letter-spacing: 0.04em;
+    color: var(--gold); margin-bottom: 28px;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.85), 0 0 60px rgba(201, 169, 97, 0.15);
+    word-break: keep-all;
+  }
+  html[lang="ja"] .hero h1 {
+    letter-spacing: 0.08em; line-height: 1.25;
+    font-size: clamp(32px, 6vw, 80px);
+  }
+  .hero h1 em {
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    color: var(--ivory); letter-spacing: 0.01em;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+  }
+  html[lang="ja"] .hero h1 em {
+    font-style: normal; font-weight: 400;
+  }
+  .hero-sub {
+    font-family: var(--serif); font-size: clamp(17px, 1.6vw, 22px);
+    font-style: italic; color: var(--ivory);
+    max-width: 660px; line-height: 1.55; margin-bottom: 44px;
+    text-shadow: 0 1px 16px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.8);
+  }
+  html[lang="ja"] .hero-sub {
+    font-style: normal; line-height: 1.85;
+  }
+  .hero-meta {
+    display: flex; gap: 36px;
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.4em;
+    color: var(--ivory-dim); text-transform: uppercase; margin-bottom: 48px;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.85);
+    flex-wrap: wrap; justify-content: center;
+  }
+  html[lang="ja"] .hero-meta {
+    letter-spacing: 0.2em; text-transform: none; font-size: 12px;
+  }
+  .hero-meta span { color: var(--gold); }
+  .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .scroll-cue {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase; writing-mode: vertical-rl;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    z-index: 2;
+  }
+  html[lang="ja"] .scroll-cue {
+    text-transform: none; letter-spacing: 0.3em;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block; font-family: var(--display); font-size: 11px;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    padding: 16px 32px; text-decoration: none; transition: all 0.4s ease;
+    border: 1px solid var(--gold); cursor: pointer; background: none;
+    text-align: center;
+  }
+  html[lang="ja"] .btn {
+    letter-spacing: 0.2em; text-transform: none; font-size: 13px;
+  }
+  .btn-primary { color: var(--bg); background: var(--gold); }
+  .btn-primary:hover { background: transparent; color: var(--gold-bright); }
+  .btn-ghost { color: var(--gold); background: rgba(10, 8, 5, 0.4); backdrop-filter: blur(4px); }
+  .btn-ghost:hover { background: var(--gold); color: var(--bg); }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 32px;
+    max-width: 1280px; margin: 0 auto; position: relative;
+  }
+  .section-label {
+    font-family: var(--display); font-size: 11px; letter-spacing: 0.45em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+  }
+  html[lang="ja"] .section-label {
+    letter-spacing: 0.25em; text-transform: none; font-size: 13px;
+  }
+  .section-label::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold); flex-shrink: 0;
+  }
+  .section-label.center { justify-content: center; }
+  .section-label.center::before { display: none; }
+  .section-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(32px, 5vw, 60px); line-height: 1.1; letter-spacing: 0.02em;
+    color: var(--ivory); margin-bottom: 44px; max-width: 880px;
+    word-break: keep-all;
+  }
+  html[lang="ja"] .section-title {
+    letter-spacing: 0.06em; line-height: 1.45;
+    font-size: clamp(26px, 4vw, 44px);
+  }
+  .section-title em {
+    font-family: var(--serif); font-style: italic; font-weight: 300; color: var(--gold);
+  }
+  html[lang="ja"] .section-title em { font-style: normal; font-weight: 500; }
+
+  /* PROPS */
+  .props {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--gold-line); border: 1px solid var(--gold-line);
+  }
+  .prop {
+    background: var(--bg-2); padding: 48px 32px;
+    transition: background 0.6s ease; position: relative;
+  }
+  .prop:hover { background: var(--bg-3); }
+  .prop-num {
+    font-family: var(--display); font-size: 12px; letter-spacing: 0.4em;
+    color: var(--gold-deep); margin-bottom: 28px;
+  }
+  .prop-title {
+    font-family: var(--display); font-weight: 500; font-size: 20px;
+    color: var(--gold); margin-bottom: 20px;
+    letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3;
+  }
+  html[lang="ja"] .prop-title {
+    letter-spacing: 0.08em; text-transform: none; font-size: 21px; line-height: 1.5;
+  }
+  .prop-body {
+    font-family: var(--body); font-size: 16px; line-height: 1.7; color: var(--ivory);
+  }
+  .prop-note {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--gold-line);
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; color: var(--ivory-dim); line-height: 1.55;
+  }
+  html[lang="ja"] .prop-note { font-style: normal; }
+
+  /* INVENTORY */
+  .inventory-headline {
+    display: block; max-width: 880px;
+    margin-top: 56px; margin-bottom: 72px;
+  }
+  .inventory-headline p {
+    font-family: var(--body); font-size: 18px; line-height: 1.75;
+    color: var(--ivory); margin-bottom: 20px;
+  }
+  .inventory-headline p.lead {
+    font-family: var(--serif); font-size: clamp(22px, 2.6vw, 28px); font-style: italic;
+    line-height: 1.45; color: var(--gold-bright); margin-bottom: 28px;
+  }
+  html[lang="ja"] .inventory-headline p.lead { font-style: normal; line-height: 1.65; }
+
+  /* SLAB CATEGORIES */
+  .slab-categories {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--gold-line); border: 1px solid var(--gold-line);
+  }
+  .slab-cat {
+    background: var(--bg-2); padding: 40px 28px;
+    transition: background 0.6s ease;
+  }
+  .slab-cat:hover { background: var(--bg-3); }
+  .slab-cat-num {
+    font-family: var(--display); font-size: 11px; letter-spacing: 0.4em;
+    color: var(--gold-deep); margin-bottom: 20px;
+  }
+  .slab-cat-title {
+    font-family: var(--display); font-weight: 500; font-size: 18px;
+    color: var(--gold); margin-bottom: 14px;
+    letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3;
+  }
+  html[lang="ja"] .slab-cat-title {
+    letter-spacing: 0.06em; text-transform: none; font-size: 19px;
+  }
+  .slab-cat-desc {
+    font-family: var(--body); font-size: 15px; line-height: 1.65; color: var(--ivory-dim);
+  }
+
+  /* BUYBACK BAND */
+  .buyback-band {
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
+    padding: 72px 32px; background: var(--bg-2);
+  }
+  .buyback-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center;
+  }
+  .buyback-band h3 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(26px, 3.5vw, 40px); color: var(--gold);
+    line-height: 1.2; letter-spacing: 0.03em; margin-bottom: 16px;
+  }
+  html[lang="ja"] .buyback-band h3 { letter-spacing: 0.06em; line-height: 1.45; }
+  .buyback-band h3 em {
+    font-family: var(--serif); font-style: italic; color: var(--ivory); font-weight: 300;
+  }
+  html[lang="ja"] .buyback-band h3 em { font-style: normal; font-weight: 500; }
+  .buyback-band p {
+    font-family: var(--body); font-size: 17px;
+    color: var(--ivory-dim); line-height: 1.65; max-width: 540px;
+  }
+  .buyback-cta { text-align: right; }
+  .min-tag {
+    display: inline-block; font-family: var(--display);
+    font-size: 10px; letter-spacing: 0.35em; color: var(--gold);
+    text-transform: uppercase; border: 1px solid var(--gold-line-strong);
+    padding: 8px 14px; margin-bottom: 18px;
+  }
+  html[lang="ja"] .min-tag { letter-spacing: 0.18em; text-transform: none; font-size: 12px; }
+
+  /* ACCESS */
+  .access { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .access-info { border-left: 1px solid var(--gold-line-strong); padding-left: 40px; }
+  .access-row { margin-bottom: 28px; }
+  .access-label {
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+  }
+  html[lang="ja"] .access-label { letter-spacing: 0.22em; text-transform: none; font-size: 12px; }
+  .access-value { font-family: var(--serif); font-size: 20px; color: var(--ivory); line-height: 1.4; }
+  html[lang="ja"] .access-value { font-family: var(--jp-body); }
+  .access-value small {
+    display: block; font-size: 14px; color: var(--ivory-dim);
+    font-style: italic; margin-top: 4px;
+  }
+  html[lang="ja"] .access-value small { font-style: normal; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--gold-line);
+    padding: 56px 32px 36px; margin-top: 72px;
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px; margin-bottom: 40px;
+  }
+  .footer-brand {
+    font-family: var(--display); font-size: 20px;
+    color: var(--gold); letter-spacing: 0.18em; margin-bottom: 14px;
+  }
+  html[lang="ja"] .footer-brand { letter-spacing: 0.1em; }
+  .footer-brand small {
+    display: block; font-family: var(--serif); font-style: italic;
+    font-size: 13px; color: var(--ivory-dim); letter-spacing: 0.05em; margin-top: 8px;
+  }
+  html[lang="ja"] .footer-brand small { font-style: normal; }
+  .footer-col h4 {
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 16px; font-weight: 500;
+  }
+  html[lang="ja"] .footer-col h4 { letter-spacing: 0.2em; text-transform: none; font-size: 12px; }
+  .footer-col p, .footer-col a, .footer-col button {
+    font-family: var(--body); font-size: 14px;
+    color: var(--ivory-dim); text-decoration: none; line-height: 1.85;
+    display: block; background: none; border: none;
+    cursor: pointer; text-align: left; padding: 0;
+  }
+  .footer-col a:hover, .footer-col button:hover { color: var(--gold); }
+  .footer-base {
+    max-width: 1280px; margin: 0 auto;
+    padding-top: 24px; border-top: 1px solid var(--gold-line);
+    display: flex; justify-content: space-between; gap: 16px;
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.3em;
+    color: var(--gold-deep); text-transform: uppercase;
+    flex-wrap: wrap;
+  }
+  html[lang="ja"] .footer-base { letter-spacing: 0.16em; text-transform: none; font-size: 12px; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* RESERVATION */
+  .reserve-wrap { padding: 130px 32px 70px; max-width: 1180px; margin: 0 auto; }
+  .reserve-header { text-align: center; margin-bottom: 56px; }
+  .reserve-header h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(36px, 5.5vw, 60px); color: var(--gold);
+    line-height: 1.1; letter-spacing: 0.03em; margin-bottom: 18px;
+  }
+  html[lang="ja"] .reserve-header h1 { letter-spacing: 0.06em; line-height: 1.4; }
+  .reserve-header h1 em {
+    font-family: var(--serif); font-style: italic; color: var(--ivory); font-weight: 300;
+  }
+  html[lang="ja"] .reserve-header h1 em { font-style: normal; font-weight: 500; }
+  .reserve-header p {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ivory-dim); max-width: 580px; margin: 0 auto;
+  }
+  html[lang="ja"] .reserve-header p { font-style: normal; line-height: 1.85; }
+  .reserve-grid {
+    display: grid; grid-template-columns: 300px 1fr 300px;
+    gap: 36px; background: var(--bg-2);
+    border: 1px solid var(--gold-line-strong);
+    padding: 40px; position: relative;
+  }
+  .reserve-grid::before, .reserve-grid::after {
+    content: ''; position: absolute;
+    width: 20px; height: 20px; border: 1px solid var(--gold);
+  }
+  .reserve-grid::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .reserve-grid::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .summary-card { border-right: 1px solid var(--gold-line); padding-right: 28px; }
+  .summary-host {
+    font-family: var(--display); font-size: 11px; letter-spacing: 0.35em;
+    color: var(--gold-deep); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .summary-title {
+    font-family: var(--display); font-size: 22px;
+    color: var(--gold); letter-spacing: 0.04em;
+    margin-bottom: 22px; line-height: 1.25;
+  }
+  html[lang="ja"] .summary-title { letter-spacing: 0.08em; }
+  .summary-meta-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 16px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .summary-meta-row:last-of-type { border-bottom: none; }
+  .summary-icon {
+    width: 26px; height: 26px;
+    border: 1px solid var(--gold); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 11px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .summary-meta-row > div {
+    font-family: var(--body); font-size: 14px;
+    color: var(--ivory); line-height: 1.5;
+  }
+  .summary-meta-row strong {
+    display: block; font-family: var(--display);
+    font-size: 10px; letter-spacing: 0.3em; color: var(--gold);
+    text-transform: uppercase; font-weight: 500; margin-bottom: 4px;
+  }
+  html[lang="ja"] .summary-meta-row strong {
+    letter-spacing: 0.16em; text-transform: none; font-size: 12px;
+  }
+  .summary-meta-row em {
+    font-family: var(--serif); font-style: italic;
+    font-size: 12px; color: var(--ivory-dim);
+  }
+  html[lang="ja"] .summary-meta-row em { font-style: normal; }
+
+  .cal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 22px;
+  }
+  .cal-month {
+    font-family: var(--display); font-size: 15px;
+    color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  html[lang="ja"] .cal-month { letter-spacing: 0.08em; text-transform: none; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-nav button {
+    width: 30px; height: 30px;
+    border: 1px solid var(--gold-line-strong);
+    background: transparent; color: var(--gold);
+    cursor: pointer; font-family: var(--display);
+    transition: all 0.3s ease;
+  }
+  .cal-nav button:hover {
+    border-color: var(--gold); background: var(--gold); color: var(--bg);
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-dow {
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.2em;
+    color: var(--gold-deep); text-transform: uppercase;
+    text-align: center; padding: 6px 0;
+  }
+  html[lang="ja"] .cal-dow {
+    letter-spacing: 0.05em; text-transform: none; font-size: 11px;
+    font-family: var(--jp-display);
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border: 1px solid transparent; background: transparent;
+    color: var(--ivory); font-family: var(--serif); font-size: 15px;
+    cursor: pointer; transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-day.empty { cursor: default; }
+  .cal-day.disabled {
+    color: var(--gold-deep); opacity: 0.35; cursor: not-allowed;
+    text-decoration: line-through; text-decoration-color: var(--gold-deep);
+  }
+  .cal-day.available { border-color: var(--gold-line); color: var(--gold-bright); }
+  .cal-day.available:hover {
+    border-color: var(--gold); background: rgba(201, 169, 97, 0.08);
+  }
+  .cal-day.selected {
+    background: var(--gold); color: var(--bg);
+    border-color: var(--gold); font-weight: 500;
+  }
+  .cal-day.today { position: relative; }
+  .cal-day.today::after {
+    content: ''; position: absolute; bottom: 3px; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 4px;
+    background: var(--gold); border-radius: 50%;
+  }
+  .cal-tz {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid var(--gold-line);
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.3em;
+    color: var(--ivory-dim); text-transform: uppercase;
+  }
+  html[lang="ja"] .cal-tz { letter-spacing: 0.14em; text-transform: none; font-size: 12px; }
+  .cal-tz span { color: var(--gold); }
+
+  .slots { border-left: 1px solid var(--gold-line); padding-left: 28px; }
+  .slots-header {
+    font-family: var(--display); font-size: 11px; letter-spacing: 0.35em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
+  }
+  html[lang="ja"] .slots-header { letter-spacing: 0.16em; text-transform: none; font-size: 13px; }
+  .slots-date {
+    font-family: var(--serif); font-size: 18px;
+    color: var(--ivory); margin-bottom: 22px; font-style: italic;
+  }
+  html[lang="ja"] .slots-date { font-style: normal; }
+  .slot-list {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 360px; overflow-y: auto; padding-right: 4px;
+  }
+  .slot-list::-webkit-scrollbar { width: 4px; }
+  .slot-list::-webkit-scrollbar-track { background: transparent; }
+  .slot-list::-webkit-scrollbar-thumb { background: var(--gold-line-strong); }
+  .slot {
+    background: transparent; border: 1px solid var(--gold-line);
+    color: var(--gold); font-family: var(--display);
+    font-size: 13px; letter-spacing: 0.18em;
+    padding: 13px 16px; cursor: pointer;
+    transition: all 0.3s ease; text-align: center;
+  }
+  .slot:hover {
+    border-color: var(--gold); background: rgba(201, 169, 97, 0.08);
+  }
+  .slot:disabled {
+    opacity: 0.3; cursor: not-allowed; text-decoration: line-through;
+  }
+  .slots-empty {
+    font-family: var(--serif); font-style: italic;
+    color: var(--ivory-dim); font-size: 14px; padding: 18px 0;
+    line-height: 1.55;
+  }
+  html[lang="ja"] .slots-empty { font-style: normal; }
+
+  .form-step {
+    display: none; background: var(--bg-2);
+    border: 1px solid var(--gold-line-strong);
+    padding: 48px 56px; max-width: 720px;
+    margin: 0 auto; position: relative;
+  }
+  .form-step.active { display: block; }
+  .form-step::before, .form-step::after {
+    content: ''; position: absolute;
+    width: 22px; height: 22px; border: 1px solid var(--gold);
+  }
+  .form-step::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .form-step::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .selected-slot-banner {
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid var(--gold);
+    padding: 14px 20px; margin-bottom: 32px;
+    background: rgba(201, 169, 97, 0.05); gap: 12px;
+    flex-wrap: wrap;
+  }
+  .selected-slot-banner > div:first-child {
+    font-family: var(--serif); font-size: 16px; color: var(--ivory);
+  }
+  html[lang="ja"] .selected-slot-banner > div:first-child { font-family: var(--jp-body); }
+  .selected-slot-banner > div:first-child strong {
+    color: var(--gold); font-weight: 400;
+  }
+  .change-link {
+    background: none; border: none; color: var(--gold);
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; cursor: pointer;
+  }
+  html[lang="ja"] .change-link { letter-spacing: 0.14em; text-transform: none; font-size: 12px; }
+  .change-link:hover { color: var(--gold-bright); }
+
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    font-family: var(--display); font-size: 10px; letter-spacing: 0.35em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+  }
+  html[lang="ja"] .field label { letter-spacing: 0.16em; text-transform: none; font-size: 12px; }
+  .field input, .field select, .field textarea {
+    background: transparent; border: none;
+    border-bottom: 1px solid var(--gold-line-strong);
+    padding: 12px 0; font-family: var(--serif);
+    font-size: 17px; color: var(--ivory);
+    transition: border-color 0.4s ease; outline: none;
+    width: 100%;
+  }
+  html[lang="ja"] .field input, html[lang="ja"] .field select, html[lang="ja"] .field textarea {
+    font-family: var(--jp-body);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-bottom-color: var(--gold);
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: var(--gold-deep); font-style: italic;
+  }
+  html[lang="ja"] .field input::placeholder, html[lang="ja"] .field textarea::placeholder {
+    font-style: normal;
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field select { cursor: pointer; }
+  .field select option { background: var(--bg-2); color: var(--ivory); }
+  .form-submit { margin-top: 32px; text-align: center; }
+
+  .confirmation {
+    text-align: center; padding: 64px 32px;
+    max-width: 720px; margin: 0 auto;
+  }
+  .confirmation-mark {
+    width: 68px; height: 68px;
+    border: 1px solid var(--gold);
+    margin: 0 auto 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 26px; color: var(--gold);
+  }
+  .confirmation h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(28px, 4vw, 40px); color: var(--gold);
+    margin-bottom: 14px; letter-spacing: 0.04em;
+  }
+  .confirmation .lead {
+    font-family: var(--serif); font-style: italic;
+    font-size: 20px; color: var(--ivory); margin-bottom: 32px; line-height: 1.5;
+  }
+  html[lang="ja"] .confirmation .lead { font-style: normal; line-height: 1.7; }
+  .confirmation-detail {
+    border: 1px solid var(--gold-line-strong);
+    padding: 24px 32px; margin-bottom: 32px;
+    text-align: left; background: var(--bg-2);
+  }
+  .confirmation-detail .row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--gold-line);
+    font-family: var(--body); font-size: 14px;
+  }
+  .confirmation-detail .row:last-child { border-bottom: none; }
+  .confirmation-detail .row span:first-child {
+    color: var(--ivory-dim); font-family: var(--display);
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    align-self: center;
+  }
+  html[lang="ja"] .confirmation-detail .row span:first-child {
+    letter-spacing: 0.14em; text-transform: none; font-size: 12px;
+  }
+  .confirmation-detail .row span:last-child { color: var(--ivory); text-align: right; }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  /* Tablet & smaller */
+  @media (max-width: 1024px) {
+    .reserve-grid { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
+    .summary-card { border-right: none; border-bottom: 1px solid var(--gold-line); padding-right: 0; padding-bottom: 28px; }
+    .slots { border-left: none; border-top: 1px solid var(--gold-line); padding-left: 0; padding-top: 28px; }
+  }
+  /* Tablet portrait */
+  @media (max-width: 880px) {
+    .nav { padding: 14px 18px; grid-template-columns: auto 1fr auto; gap: 12px; }
+    .nav-mark { font-size: 11px; letter-spacing: 0.32em; }
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: flex; }
+    .nav-cta { display: none; }
+    .lang-toggle button { padding: 6px 9px; font-size: 9px; letter-spacing: 0.15em; }
+
+    section { padding: 80px 22px; }
+    .hero { padding: 120px 20px 100px; background-attachment: scroll; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.4em; gap: 12px; margin-bottom: 28px; }
+    .hero-eyebrow::before, .hero-eyebrow::after { width: 24px; }
+    .hero h1 { font-size: clamp(36px, 11vw, 56px); margin-bottom: 22px; }
+    html[lang="ja"] .hero h1 { font-size: clamp(28px, 8.5vw, 44px); }
+    .hero-sub { font-size: 16px; margin-bottom: 36px; }
+    .hero-meta { gap: 14px; font-size: 9px; letter-spacing: 0.3em; margin-bottom: 36px; }
+    .hero-meta > div { flex: 1 1 100%; }
+    html[lang="ja"] .hero-meta { font-size: 11px; }
+    .hero-cta-row { flex-direction: column; width: 100%; max-width: 320px; }
+    .hero-cta-row .btn { width: 100%; }
+    .scroll-cue { display: none; }
+
+    .section-label { font-size: 10px; letter-spacing: 0.35em; }
+    .section-title { font-size: clamp(28px, 7vw, 40px); margin-bottom: 36px; }
+    html[lang="ja"] .section-title { font-size: clamp(22px, 5.5vw, 32px); }
+
+    .props { grid-template-columns: 1fr; }
+    .prop { padding: 40px 26px; }
+    .slab-categories { grid-template-columns: 1fr; }
+    .slab-cat { padding: 32px 24px; }
+
+    .inventory-headline { margin-top: 40px; margin-bottom: 48px; }
+    .inventory-headline p { font-size: 16px; }
+    .inventory-headline p.lead { font-size: 22px; }
+
+    .buyback-band { padding: 56px 22px; }
+    .buyback-inner { grid-template-columns: 1fr; gap: 32px; }
+    .buyback-cta { text-align: left; }
+    .buyback-cta .btn { width: 100%; max-width: 320px; }
+
+    .access { grid-template-columns: 1fr; gap: 36px; }
+    .access-info { border-left: none; border-top: 1px solid var(--gold-line-strong); padding-left: 0; padding-top: 28px; }
+    .access > div:first-child .btn { width: 100%; max-width: 320px; }
+
+    footer { padding: 48px 22px 32px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .footer-base { flex-direction: column; gap: 10px; text-align: center; justify-content: center; }
+
+    .reserve-wrap { padding: 100px 18px 56px; }
+    .reserve-header h1 { font-size: clamp(28px, 7vw, 40px); }
+    html[lang="ja"] .reserve-header h1 { font-size: clamp(22px, 5.5vw, 32px); }
+    .reserve-grid { padding: 24px 20px; }
+    .form-step { padding: 32px 22px; }
+    .form-grid { grid-template-columns: 1fr; gap: 20px; }
+    .selected-slot-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .confirmation-detail { padding: 20px 22px; }
+    .confirmation-detail .row { flex-direction: column; gap: 2px; padding: 12px 0; }
+    .confirmation-detail .row span:last-child { text-align: left; }
+  }
+
+  /* iPhone sizes specifically */
+  @media (max-width: 430px) {
+    .nav { padding: 12px 14px; }
+    .nav-mark { font-size: 10px; letter-spacing: 0.28em; }
+    .lang-toggle button { padding: 5px 8px; font-size: 9px; }
+    .mobile-menu-btn { width: 32px; height: 32px; font-size: 14px; }
+
+    .hero { padding: 110px 18px 90px; }
+    .hero h1 { font-size: clamp(32px, 10.5vw, 44px); line-height: 1.08; }
+    html[lang="ja"] .hero h1 { font-size: clamp(24px, 8vw, 36px); line-height: 1.3; }
+    .hero-sub { font-size: 15px; line-height: 1.55; }
+    html[lang="ja"] .hero-sub { font-size: 14px; line-height: 1.85; }
+
+    .section-title { font-size: clamp(26px, 7vw, 32px); }
+    html[lang="ja"] .section-title { font-size: clamp(20px, 5.5vw, 26px); }
+
+    .prop { padding: 32px 22px; }
+    .prop-title { font-size: 18px; }
+    .slab-cat { padding: 28px 22px; }
+
+    .min-tag { font-size: 9px; letter-spacing: 0.25em; }
+
+    .reserve-grid { padding: 20px 16px; }
+    .form-step { padding: 28px 18px; }
+    .cal-day { font-size: 14px; }
+    .cal-dow { font-size: 9px; }
+    .slot { font-size: 12px; padding: 12px 14px; }
+  }
+
+  /* Mobile menu overlay */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(10, 8, 5, 0.97);
+    backdrop-filter: blur(20px);
+    display: none;
+    flex-direction: column;
+    padding: 80px 32px 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu-close {
+    position: absolute; top: 18px; right: 18px;
+    background: none; border: 1px solid var(--gold-line-strong);
+    color: var(--gold); width: 36px; height: 36px;
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mobile-menu a, .mobile-menu button {
+    font-family: var(--display);
+    font-size: 16px; letter-spacing: 0.3em;
+    color: var(--ivory); text-decoration: none; text-transform: uppercase;
+    background: none; border: none; cursor: pointer;
+    padding: 18px 0; border-bottom: 1px solid var(--gold-line);
+    text-align: left; width: 100%; display: block;
+  }
+  html[lang="ja"] .mobile-menu a, html[lang="ja"] .mobile-menu button {
+    letter-spacing: 0.14em; text-transform: none; font-size: 18px;
+  }
+  .mobile-menu .nav-cta {
+    margin-top: 24px;
+    display: block !important;
+    text-align: center;
+    background: var(--gold); color: var(--bg);
+    border: none; padding: 16px;
+    font-size: 12px; letter-spacing: 0.35em;
+  }
+  html[lang="ja"] .mobile-menu .nav-cta {
+    font-size: 14px; letter-spacing: 0.2em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <!-- Language toggle (top-left) -->
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ja')" id="btn-ja">JA</button>
+  </div>
+
+  <div class="nav-brand-center">
+    <button class="nav-mark" onclick="goHome()">TCG Royal</button>
+  </div>
+
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a onclick="goHome('about')" data-en>About</a><a onclick="goHome('about')" data-ja>店舗について</a></li>
+      <li><a onclick="goHome('buyback')" data-en>Sell Collection</a><a onclick="goHome('buyback')" data-ja>買取</a></li>
+      <li><a onclick="goHome('inventory')" data-en>Inventory</a><a onclick="goHome('inventory')" data-ja>取扱品</a></li>
+      <li><a onclick="goHome('access')" data-en>Access</a><a onclick="goHome('access')" data-ja>アクセス</a></li>
+    </ul>
+    <button class="nav-cta" onclick="goReserve()">
+      <span data-en>Reserve a visit</span><span data-ja>ご予約</span>
+    </button>
+    <button class="mobile-menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile slide-out menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+  <a onclick="goHomeM('about')"><span data-en>About</span><span data-ja>店舗について</span></a>
+  <a onclick="goHomeM('buyback')"><span data-en>Sell Collection</span><span data-ja>買取</span></a>
+  <a onclick="goHomeM('inventory')"><span data-en>Inventory</span><span data-ja>取扱品</span></a>
+  <a onclick="goHomeM('access')"><span data-en>Access</span><span data-ja>アクセス</span></a>
+  <button class="nav-cta" onclick="goReserveM()">
+    <span data-en>Reserve a visit</span><span data-ja>ご予約</span>
+  </button>
+</div>
+
+<!-- ─────────── HOME PAGE ─────────── -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span data-en>Roppongi · Tokyo · By reservation only</span>
+      <span data-ja>東京・六本木 · 完全予約制</span>
+    </div>
+    <h1>
+      <span data-en>Pokémon &amp; ONE&nbsp;PIECE slabs,<br/><em>handled the right way.</em></span>
+      <span data-ja>ポケモン＆ワンピース<br/>鑑定品、<em>確かな目で。</em></span>
+    </h1>
+    <p class="hero-sub">
+      <span data-en>A reservation-only TCG room in Roppongi for graded Pokémon and ONE PIECE slabs — bought, sold, and viewed quietly in English, with someone who actually knows the market.</span>
+      <span data-ja>六本木にある完全予約制のTCG専門ルーム。PSA・BGS・CGC鑑定済みのポケモン・ワンピースのスラブのみを取り扱います。元ウォール街トレーダーが英語・日本語の両方で対応いたします。</span>
+    </p>
+    <div class="hero-meta">
+      <div><span data-en>Pokémon · </span><span data-ja>ポケモン · </span><span>Slabs</span></div>
+      <div><span data-en>ONE PIECE · </span><span data-ja>ワンピース · </span><span>Slabs</span></div>
+      <div><span data-en>Roppongi · </span><span data-ja>六本木 · </span><span>Tokyo</span></div>
+    </div>
+    <div class="hero-cta-row">
+      <button class="btn btn-primary" onclick="goReserve()">
+        <span data-en>Reserve a visit</span><span data-ja>ご予約はこちら</span>
+      </button>
+      <button class="btn btn-ghost" onclick="goReserve('sell')">
+        <span data-en>Sell your collection</span><span data-ja>コレクションを売る</span>
+      </button>
+    </div>
+    <div class="scroll-cue">
+      <span data-en>Scroll · 下へ</span><span data-ja>下へスクロール</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-label">
+      <span data-en>Why TCG Royal</span><span data-ja>TCG Royal の特徴</span>
+    </div>
+    <h2 class="section-title">
+      <span data-en>Three reasons collectors choose <em>the appointment.</em></span>
+      <span data-ja>コレクターに選ばれる<em>三つの理由。</em></span>
+    </h2>
+    <div class="props">
+      <div class="prop">
+        <div class="prop-num">No. 01</div>
+        <div class="prop-title">
+          <span data-en>Sell without the queue</span><span data-ja>並ばずに売る</span>
+        </div>
+        <p class="prop-body">
+          <span data-en>Selling a serious slab collection in Tokyo usually means hours in line at a card shop in Akihabara or Shibuya, in Japanese, surrounded by strangers. With us, you book a time, you walk in, you are appraised in private, and you walk out paid.</span>
+          <span data-ja>本気のコレクションを売却する際、秋葉原や渋谷のカードショップでは長時間の行列が当たり前。当店では、事前にご予約いただき、完全個室での査定後、その場でお支払いいたします。</span>
+        </p>
+        <p class="prop-note">
+          <span data-en>We buy collections with a minimum value of ¥100,000 JPY. Smaller pieces are best taken to a walk-in shop.</span>
+          <span data-ja>買取は10万円以上のコレクションから承ります。それ以下は店頭買取をご利用ください。</span>
+        </p>
+      </div>
+      <div class="prop">
+        <div class="prop-num">No. 02</div>
+        <div class="prop-title">
+          <span data-en>Graded slabs only</span><span data-ja>鑑定品のみ取扱</span>
+        </div>
+        <p class="prop-body">
+          <span data-en>We deal exclusively in PSA, BGS, and CGC graded cards across both Pokémon and ONE PIECE Card Game. Vintage WOTC slabs, Japanese vintage slabs, ONE PIECE PSA 10 leaders and chase, modern chase pulls, and Trophy pieces. No raw cards, no sealed boxes — just authenticated, gradable assets.</span>
+          <span data-ja>ポケモン・ワンピースともに、PSA・BGS・CGCの鑑定済みスラブのみを取り扱います。WOTCヴィンテージ、日本旧裏ヴィンテージ、ワンピースPSA10リーダーやチェイス、モダンチェイス、トロフィーカード。生カードやシュリンク品は一切取り扱いません。</span>
+        </p>
+        <p class="prop-note">
+          <span data-en>Every piece in the room is in a tamper-evident holder from a recognized grading service.</span>
+          <span data-ja>店内のすべての商品が、認定鑑定機関による改ざん防止ホルダーに封入されています。</span>
+        </p>
+      </div>
+      <div class="prop">
+        <div class="prop-num">No. 03</div>
+        <div class="prop-title">
+          <span data-en>English-speaking, ex-Wall&nbsp;Street</span><span data-ja>元ウォール街・英日対応</span>
+        </div>
+        <p class="prop-body">
+          <span data-en>Operated personally by an ex-Wall Street equities trader, fluent in English and Japanese. You speak with someone who can talk markets, comps, and condition risk — not someone reading from a price guide. The whole visit is conducted in English by default.</span>
+          <span data-ja>元ウォール街の日本株トレーダーが、英語・日本語の両方で対応いたします。価格表を読み上げるのではなく、相場・取引事例・コンディションのリスクまで踏み込んだ会話が可能です。</span>
+        </p>
+        <p class="prop-note">
+          <span data-en>No language barrier. No translation app. Just a conversation.</span>
+          <span data-ja>言語の壁なし。翻訳アプリも不要。ただ、会話があるだけ。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory">
+    <div class="section-label">
+      <span data-en>What we handle</span><span data-ja>取扱品</span>
+    </div>
+    <h2 class="section-title">
+      <span data-en>Pokémon &amp; ONE PIECE slabs, <em>and only slabs.</em></span>
+      <span data-ja>ポケモン・ワンピースの鑑定品、<em>それだけ。</em></span>
+    </h2>
+
+    <div class="inventory-headline">
+      <p class="lead">
+        <span data-en>A single format, deliberately. Graded cards in tamper-evident holders — nothing else.</span>
+        <span data-ja>あえて、ひとつの形態のみ。改ざん防止ホルダーに封入された鑑定品。それ以外は扱いません。</span>
+      </p>
+      <p>
+        <span data-en>Slabs are the only format we buy, sell, or display, across both Pokémon TCG and ONE PIECE Card Game. They are pre-authenticated, condition-locked, and quotable against live market comps in seconds. It makes private appointments fast, transparent, and impossible to dispute.</span>
+        <span data-ja>ポケモンTCGおよびワンピースカードゲームのスラブのみを売買・展示しています。鑑定済みでコンディションが固定されており、リアルタイムの相場と即座に照合可能です。完全予約制のセッションを、迅速かつ透明性のある、議論の余地のない取引にしています。</span>
+      </p>
+      <p>
+        <span data-en>We do not handle raw singles, sealed boxes, or ungraded vintage. If that is what you have, we are happy to recommend a path to grading — but we will not transact on it.</span>
+        <span data-ja>生シングル、シュリンク付きボックス、未鑑定ヴィンテージは取り扱っておりません。お持ちの場合は鑑定への流れをご案内いたしますが、その状態での取引は行いません。</span>
+      </p>
+    </div>
+
+    <div class="slab-categories">
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 01</div>
+        <div class="slab-cat-title">
+          <span data-en>Vintage WOTC Slabs</span><span data-ja>ヴィンテージWOTC</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>PSA 9 and 10 Base Set, Jungle, Fossil, Team Rocket, and Neo era. 1st Edition holos, Shadowless prints, and the trophy chase cards collectors actually keep.</span>
+          <span data-ja>PSA9・10のベースセット、ジャングル、化石、ロケット団、ネオ。1st Edition、シャドーレス、コレクターが手放さないトロフィー級のチェイスカード。</span>
+        </p>
+      </div>
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 02</div>
+        <div class="slab-cat-title">
+          <span data-en>Japanese Vintage Slabs</span><span data-ja>日本旧裏ヴィンテージ</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>No-Rarity Base, Old Back era, e-Series. PSA-graded Japanese vintage — the inventory that is genuinely hard to source outside Japan, and what most international collectors come here for.</span>
+          <span data-ja>マークなし旧裏、旧裏面、eカード。PSA鑑定済みの日本ヴィンテージ。国外では入手困難で、海外コレクターが日本を訪れる主な理由のひとつです。</span>
+        </p>
+      </div>
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 03</div>
+        <div class="slab-cat-title">
+          <span data-en>ONE PIECE Slabs</span><span data-ja>ワンピーススラブ</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>PSA 10 leaders, manga rares, alt arts, and chase singles from OP-01 through current sets. The fastest-moving graded category in the room — Japanese print preferred where available.</span>
+          <span data-ja>PSA10のリーダー、漫画レア、パラレル、OP-01から最新弾までのチェイスシングル。店内で最も動きの早いカテゴリーです。日本語版を優先して取り扱います。</span>
+        </p>
+      </div>
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 04</div>
+        <div class="slab-cat-title">
+          <span data-en>Trophy &amp; Promo Slabs</span><span data-ja>トロフィー・プロモ</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>Tournament prize cards, Tropical Mega Battle, illustrator cards, signed slabs, and rare promotional issues. The pieces that move in private rather than at retail.</span>
+          <span data-ja>大会優勝賞品カード、トロピカルメガバトル、イラストレーター、サイン入り、レアプロモ。市場ではなく、個別の取引で動く一品もの。</span>
+        </p>
+      </div>
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 05</div>
+        <div class="slab-cat-title">
+          <span data-en>Modern Chase Slabs</span><span data-ja>モダンチェイス</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>PSA 10 alt arts, special illustration rares, secret rares. Evolving Skies, 151, Crown Zenith, Japanese SAR pulls — graded modern Pokémon that holds value over time.</span>
+          <span data-ja>PSA10のパラレル、SAR、SR、シークレットレア。蒼空ストリーム、151、クラウンゼニス、日本語SARなど、長期的に価値を保つモダン鑑定品。</span>
+        </p>
+      </div>
+      <div class="slab-cat">
+        <div class="slab-cat-num">No. 06</div>
+        <div class="slab-cat-title">
+          <span data-en>Acquisition (Buy)</span><span data-ja>買取について</span>
+        </div>
+        <p class="slab-cat-desc">
+          <span data-en>We are an active buyer of graded Pokémon and ONE PIECE. If you are selling slabs and the collection clears the ¥100,000 minimum, we will appraise on the spot and settle same day in JPY or USDC.</span>
+          <span data-ja>鑑定済みのポケモン・ワンピースを積極的に買い取っています。10万円以上のコレクションであれば、その場で査定・即日決済。お支払いは日本円またはUSDCにて対応いたします。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="buyback-band" id="buyback">
+    <div class="buyback-inner">
+      <div>
+        <h3>
+          <span data-en>Selling? <em>Skip the line.</em></span>
+          <span data-ja>売却をご検討ですか？<em>並ばずに買取査定。</em></span>
+        </h3>
+        <p>
+          <span data-en>Book a private appraisal in Roppongi. Same-day cash settlement in JPY or USDC. We buy graded Pokémon and ONE PIECE slabs starting from ¥100,000 JPY — PSA, BGS, or CGC only.</span>
+          <span data-ja>六本木の完全予約制ルームでプライベート査定を承ります。日本円またはUSDCにて即日決済。PSA・BGS・CGC鑑定済みのポケモン・ワンピーススラブを10万円以上から買い取ります。</span>
+        </p>
+      </div>
+      <div class="buyback-cta">
+        <div class="min-tag">
+          <span data-en>Minimum ¥100,000 JPY</span><span data-ja>10万円以上から</span>
+        </div>
+        <br/>
+        <button class="btn btn-primary" onclick="goReserve('sell')">
+          <span data-en>Book an appraisal</span><span data-ja>査定を予約する</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section id="access">
+    <div class="access">
+      <div>
+        <div class="section-label">
+          <span data-en>Access</span><span data-ja>アクセス</span>
+        </div>
+        <h2 class="section-title">
+          <span data-en>In Roppongi, behind <em>a quiet door.</em></span>
+          <span data-ja>六本木の<em>静かな一室で。</em></span>
+        </h2>
+        <p style="font-family: var(--body); font-size: 17px; color: var(--ivory-dim); line-height: 1.7; max-width: 460px;">
+          <span data-en>A short walk from Roppongi station. Reservations only — please book a time before visiting. The exact address is shared upon confirmation.</span>
+          <span data-ja>六本木駅から徒歩圏内。完全予約制となっておりますので、ご来訪前に必ずご予約ください。正確な住所はご予約確定後にお知らせいたします。</span>
+        </p>
+        <br/>
+        <button class="btn btn-primary" onclick="goReserve()">
+          <span data-en>Reserve a visit</span><span data-ja>ご予約はこちら</span>
+        </button>
+      </div>
+      <div class="access-info">
+        <div class="access-row">
+          <div class="access-label"><span data-en>Address</span><span data-ja>所在地</span></div>
+          <div class="access-value">
+            <span data-en>Roppongi, Minato-ku<br/>Tokyo, Japan</span>
+            <span data-ja>東京都港区六本木</span>
+            <small><span data-en>Exact location shared upon confirmation</span><span data-ja>詳細はご予約確定後にお知らせ</span></small>
+          </div>
+        </div>
+        <div class="access-row">
+          <div class="access-label"><span data-en>Hours</span><span data-ja>営業時間</span></div>
+          <div class="access-value">
+            <span data-en>By reservation</span><span data-ja>完全予約制</span>
+            <small><span data-en>Tuesday — Saturday · 11:00 to 19:00 JST</span><span data-ja>火 〜 土 · 11:00 - 19:00 (JST)</span></small>
+          </div>
+        </div>
+        <div class="access-row">
+          <div class="access-label"><span data-en>Languages</span><span data-ja>対応言語</span></div>
+          <div class="access-value">
+            <span data-en>English · 日本語</span><span data-ja>日本語 · English</span>
+            <small><span data-en>English by default — Japanese on request</span><span data-ja>標準は英語、ご希望に応じて日本語</span></small>
+          </div>
+        </div>
+        <div class="access-row">
+          <div class="access-label"><span data-en>Buyback minimum</span><span data-ja>買取最低金額</span></div>
+          <div class="access-value">
+            ¥100,000 JPY
+            <small><span data-en>Per collection, for selling appointments</span><span data-ja>1コレクションあたり、買取セッションのみ</span></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">TCG ROYAL
+          <small>
+            <span data-en>Reservation-only graded slabs · Roppongi</span>
+            <span data-ja>完全予約制 · 鑑定品専門 · 六本木</span>
+          </small>
+        </div>
+        <p style="font-family: var(--body); font-size: 13px; color: var(--ivory-dim); max-width: 380px; line-height: 1.7;">
+          <span data-en>Graded Pokémon and ONE PIECE slabs — PSA, BGS, CGC. Operated in English by an ex-Wall Street trader. Buying, selling, and viewing by appointment only.</span>
+          <span data-ja>PSA・BGS・CGC鑑定済みのポケモン・ワンピーススラブ専門。元ウォール街トレーダーが運営。売買・閲覧はすべて完全予約制にて。</span>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4><span data-en>The shop</span><span data-ja>店舗</span></h4>
+        <button onclick="goHome('about')"><span data-en>About</span><span data-ja>店舗について</span></button>
+        <button onclick="goHome('inventory')"><span data-en>Inventory</span><span data-ja>取扱品</span></button>
+        <button onclick="goHome('buyback')"><span data-en>Sell Collection</span><span data-ja>買取</span></button>
+        <button onclick="goHome('access')"><span data-en>Access</span><span data-ja>アクセス</span></button>
+      </div>
+      <div class="footer-col">
+        <h4><span data-en>Contact</span><span data-ja>お問い合わせ</span></h4>
+        <a href="mailto:hello@tcgroyal.com">hello@tcgroyal.com</a>
+        <button onclick="goReserve()"><span data-en>Reserve a visit</span><span data-ja>ご予約</span></button>
+        <p style="margin-top: 8px;"><span data-en>Roppongi, Tokyo</span><span data-ja>東京・六本木</span></p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div><span data-en>© 2026 TCG Royal · All rights reserved</span><span data-ja>© 2026 TCG Royal · 無断転載禁止</span></div>
+      <div><span data-en>Reservation only · 完全予約制</span><span data-ja>完全予約制</span></div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ─────────── RESERVATION PAGE ─────────── -->
+<div id="page-reserve" class="page">
+  <div class="reserve-wrap">
+
+    <div id="step-pick">
+      <div class="reserve-header">
+        <div class="section-label center" style="justify-content: center; margin-bottom: 18px;">
+          <span data-en>Reserve a visit</span><span data-ja>ご予約</span>
+        </div>
+        <h1>
+          <span data-en>Choose a time, <em>and we'll prepare the room.</em></span>
+          <span data-ja>お時間をお選びください。<em>お部屋をご用意いたします。</em></span>
+        </h1>
+        <p>
+          <span data-en>Sessions are private — one party at a time. Select a date, then a time that works for you in Tokyo.</span>
+          <span data-ja>すべての回が完全プライベートです。1組ずつのご案内となります。ご希望の日時をお選びください。</span>
+        </p>
+      </div>
+
+      <div class="reserve-grid">
+        <div class="summary-card">
+          <div class="summary-host">TCG Royal</div>
+          <div class="summary-title" id="summary-title">
+            <span data-en>Private viewing</span><span data-ja>プライベート閲覧</span>
+          </div>
+
+          <div class="summary-meta-row">
+            <div class="summary-icon">◴</div>
+            <div>
+              <strong><span data-en>Duration</span><span data-ja>所要時間</span></strong>
+              <span data-en>30 minutes</span><span data-ja>30分</span>
+              <em style="display:block"><span data-en>Extendable on request</span><span data-ja>ご希望により延長可</span></em>
+            </div>
+          </div>
+          <div class="summary-meta-row">
+            <div class="summary-icon">◇</div>
+            <div>
+              <strong><span data-en>Format</span><span data-ja>形式</span></strong>
+              <span data-en>In person · Roppongi</span><span data-ja>対面 · 六本木</span>
+              <em style="display:block"><span data-en>Address upon confirmation</span><span data-ja>住所はご予約確定後</span></em>
+            </div>
+          </div>
+          <div class="summary-meta-row">
+            <div class="summary-icon">¥</div>
+            <div>
+              <strong><span data-en>Buyback minimum</span><span data-ja>買取最低金額</span></strong>
+              ¥100,000 JPY
+              <em style="display:block"><span data-en>Graded slabs only</span><span data-ja>鑑定品のみ</span></em>
+            </div>
+          </div>
+          <div class="summary-meta-row">
+            <div class="summary-icon">A</div>
+            <div>
+              <strong><span data-en>Language</span><span data-ja>対応言語</span></strong>
+              <span data-en>English (default)</span><span data-ja>英語 (標準)</span>
+              <em style="display:block"><span data-en>日本語 on request</span><span data-ja>日本語ご希望可</span></em>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cal-header">
+            <div class="cal-month" id="cal-month">—</div>
+            <div class="cal-nav">
+              <button onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
+              <button onclick="changeMonth(1)" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-tz">
+            <span data-en>Time zone · <span style="color: var(--gold)">Asia / Tokyo (JST · GMT+9)</span></span>
+            <span data-ja>タイムゾーン · <span style="color: var(--gold)">アジア / 東京 (JST · GMT+9)</span></span>
+          </div>
+        </div>
+
+        <div class="slots">
+          <div class="slots-header">
+            <span data-en>Available times</span><span data-ja>予約可能な時間</span>
+          </div>
+          <div class="slots-date" id="slots-date">
+            <span data-en>Select a date</span><span data-ja>日付をお選びください</span>
+          </div>
+          <div class="slot-list" id="slot-list">
+            <div class="slots-empty">
+              <span data-en>Choose a date on the calendar to view available time slots.</span>
+              <span data-ja>カレンダーから日付を選択すると、予約可能な時間が表示されます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-step" id="step-form">
+      <div class="section-label" style="margin-bottom: 18px;">
+        <span data-en>Your details</span><span data-ja>お客様情報</span>
+      </div>
+      <h2 style="font-family: var(--display); font-weight: 400; font-size: clamp(24px, 4vw, 32px); color: var(--ivory); margin-bottom: 28px; letter-spacing: 0.03em;">
+        <span data-en>A few last things, and we're set.</span>
+        <span data-ja>あと少しで完了です。</span>
+      </h2>
+
+      <div class="selected-slot-banner">
+        <div><span data-en>Selected</span><span data-ja>選択中</span> · <strong id="selected-slot-display">—</strong></div>
+        <button class="change-link" onclick="goBackToPick()">
+          <span data-en>Change ›</span><span data-ja>変更 ›</span>
+        </button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); confirmReservation();">
+        <div class="form-grid">
+          <div class="field">
+            <label><span data-en>Full name</span><span data-ja>お名前</span></label>
+            <input type="text" id="f-name" required />
+          </div>
+          <div class="field">
+            <label><span data-en>Email</span><span data-ja>メールアドレス</span></label>
+            <input type="email" id="f-email" required placeholder="you@email.com" />
+          </div>
+          <div class="field">
+            <label><span data-en>Country of residence</span><span data-ja>居住国</span></label>
+            <input type="text" id="f-country" />
+          </div>
+          <div class="field">
+            <label><span data-en>Phone or LINE / WhatsApp</span><span data-ja>電話 / LINE / WhatsApp</span></label>
+            <input type="text" id="f-phone" />
+          </div>
+          <div class="field full">
+            <label><span data-en>Reason for visit</span><span data-ja>ご来訪の目的</span></label>
+            <select id="f-reason" required onchange="updateSummaryTitle()">
+              <option value="buy" data-en-label="Buying — looking at slabs" data-ja-label="購入 — 鑑定品の閲覧"></option>
+              <option value="sell" data-en-label="Selling — appraisal of my slabs (¥100,000+)" data-ja-label="売却 — 鑑定品の査定 (10万円以上)"></option>
+              <option value="both" data-en-label="Both — buying and selling" data-ja-label="両方 — 売買"></option>
+              <option value="advice" data-en-label="Advisory — collection guidance" data-ja-label="相談 — コレクション運用"></option>
+            </select>
+          </div>
+          <div class="field full">
+            <label><span data-en>Slab category of interest</span><span data-ja>ご興味のあるカテゴリー</span></label>
+            <select id="f-interest">
+              <option data-en-label="Vintage WOTC slabs (Base, Jungle, Fossil, Neo)" data-ja-label="ヴィンテージWOTC (ベース、ジャングル、化石、ネオ)"></option>
+              <option data-en-label="Japanese vintage slabs (No-Rarity, Old Back, e-Series)" data-ja-label="日本旧裏ヴィンテージ (マークなし、旧裏、eカード)"></option>
+              <option data-en-label="ONE PIECE slabs (PSA 10 leaders, alt arts, chase)" data-ja-label="ワンピース (PSA10リーダー、パラレル、チェイス)"></option>
+              <option data-en-label="Trophy &amp; promo slabs" data-ja-label="トロフィー・プロモ"></option>
+              <option data-en-label="Modern chase slabs (PSA 10 alt arts, SARs)" data-ja-label="モダンチェイス (PSA10パラレル、SAR)"></option>
+              <option data-en-label="Mixed / will explain below" data-ja-label="混合 / 下記に詳細"></option>
+            </select>
+          </div>
+          <div class="field full">
+            <label><span data-en>Notes (optional)</span><span data-ja>備考 (任意)</span></label>
+            <textarea id="f-notes"></textarea>
+          </div>
+          <div class="full form-submit">
+            <button type="submit" class="btn btn-primary">
+              <span data-en>Confirm reservation</span><span data-ja>予約を確定する</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="confirmation" id="step-done" style="display:none;">
+      <div class="confirmation-mark">✓</div>
+      <h2><span data-en>Reservation confirmed.</span><span data-ja>ご予約を承りました。</span></h2>
+      <p class="lead">
+        <span data-en>A confirmation email is on its way. The exact address will be included.</span>
+        <span data-ja>確認メールをまもなくお送りいたします。正確な住所もそちらに記載いたします。</span>
+      </p>
+      <div class="confirmation-detail">
+        <div class="row"><span><span data-en>Name</span><span data-ja>お名前</span></span><span id="c-name">—</span></div>
+        <div class="row"><span><span data-en>Date</span><span data-ja>日付</span></span><span id="c-date">—</span></div>
+        <div class="row"><span><span data-en>Time</span><span data-ja>時間</span></span><span id="c-time">—</span></div>
+        <div class="row"><span><span data-en>Reason</span><span data-ja>目的</span></span><span id="c-reason">—</span></div>
+        <div class="row"><span><span data-en>Interest</span><span data-ja>カテゴリー</span></span><span id="c-interest">—</span></div>
+      </div>
+      <p style="font-family: var(--serif); font-style: italic; color: var(--ivory-dim); font-size: 16px; margin-bottom: 28px; line-height: 1.6;">
+        <span data-en>We respond personally to each reservation within one business day, with the exact location and any prep notes.</span>
+        <span data-ja>すべてのご予約に1営業日以内に個別にご返信し、正確な所在地とご来訪前のご案内をお送りいたします。</span>
+      </p>
+      <button class="btn btn-ghost" onclick="goHome()">
+        <span data-en>Return home</span><span data-ja>トップへ戻る</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ─── LANGUAGE TOGGLE ───
+  // Preference persists across visits via localStorage.
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+    try { localStorage.setItem('tcgroyal-lang', lang); } catch (e) {}
+    // Update select options that use data-*-label attributes
+    document.querySelectorAll('option[data-en-label]').forEach(opt => {
+      opt.textContent = opt.getAttribute(lang === 'ja' ? 'data-ja-label' : 'data-en-label');
+    });
+  }
+  // Restore saved preference, or detect browser language on first visit
+  (function() {
+    let saved = null;
+    try { saved = localStorage.getItem('tcgroyal-lang'); } catch (e) {}
+    if (saved === 'ja' || saved === 'en') {
+      setLang(saved);
+    } else if ((navigator.language || '').toLowerCase().startsWith('ja')) {
+      setLang('ja');
+    } else {
+      setLang('en');
+    }
+  })();
+
+  // ─── MOBILE MENU ───
+  function openMenu() { document.getElementById('mobile-menu').classList.add('open'); }
+  function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+  function goHomeM(anchor) { closeMenu(); goHome(anchor); }
+  function goReserveM() { closeMenu(); goReserve(); }
+
+  // ─── PAGE ROUTING ───
+  function goHome(anchor) {
+    document.getElementById('page-reserve').classList.remove('active');
+    document.getElementById('page-home').classList.add('active');
+    window.scrollTo(0, 0);
+    if (anchor) {
+      setTimeout(() => {
+        const el = document.getElementById(anchor);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+  }
+  function goReserve(intent) {
+    document.getElementById('page-home').classList.remove('active');
+    document.getElementById('page-reserve').classList.add('active');
+    window.scrollTo(0, 0);
+    document.getElementById('step-pick').style.display = 'block';
+    document.getElementById('step-form').classList.remove('active');
+    document.getElementById('step-done').style.display = 'none';
+    const reasonField = document.getElementById('f-reason');
+    if (intent === 'sell' && reasonField) reasonField.value = 'sell';
+    updateSummaryTitle();
+    initCalendar();
+  }
+  function goBackToPick() {
+    document.getElementById('step-pick').style.display = 'block';
+    document.getElementById('step-form').classList.remove('active');
+    window.scrollTo(0, 0);
+  }
+  function updateSummaryTitle() {
+    const v = document.getElementById('f-reason').value;
+    const lang = document.documentElement.lang;
+    const mapEN = { buy: 'Private viewing', sell: 'Selling appraisal', both: 'Viewing & appraisal', advice: 'Collection advisory' };
+    const mapJA = { buy: 'プライベート閲覧', sell: '買取査定', both: '閲覧・査定', advice: 'コレクション相談' };
+    const map = lang === 'ja' ? mapJA : mapEN;
+    document.getElementById('summary-title').textContent = map[v] || (lang === 'ja' ? 'プライベート閲覧' : 'Private viewing');
+  }
+
+  // ─── CALENDAR ───
+  let viewYear, viewMonth;
+  let selectedDate = null;
+  let selectedSlot = null;
+
+  const MONTH_NAMES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MONTH_NAMES_JA = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  const DOW_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DOW_JA = ['日','月','火','水','木','金','土'];
+  const TIMES = ['11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','18:30'];
+
+  function getLang() { return document.documentElement.lang === 'ja' ? 'ja' : 'en'; }
+  function monthNames() { return getLang() === 'ja' ? MONTH_NAMES_JA : MONTH_NAMES_EN; }
+  function dowNames() { return getLang() === 'ja' ? DOW_JA : DOW_EN; }
+
+  function initCalendar() {
+    const now = new Date();
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
+    selectedDate = null;
+    selectedSlot = null;
+    renderCalendar();
+    renderSlots();
+  }
+
+  function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+    const today = new Date();
+    if (viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth < today.getMonth())) {
+      viewYear = today.getFullYear();
+      viewMonth = today.getMonth();
+    }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById('cal-grid');
+    const lang = getLang();
+    const label = lang === 'ja'
+      ? viewYear + '年 ' + monthNames()[viewMonth]
+      : monthNames()[viewMonth] + ' ' + viewYear;
+    document.getElementById('cal-month').textContent = label;
+    grid.innerHTML = '';
+
+    dowNames().forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(viewYear, viewMonth, d);
+      const iso = isoDate(date);
+      const dow = date.getDay();
+      const btn = document.createElement('button');
+      btn.className = 'cal-day';
+      btn.textContent = d;
+      btn.type = 'button';
+
+      const isPast = date < today;
+      const isClosed = (dow === 0 || dow === 1); // Sun, Mon closed
+
+      if (isPast || isClosed) {
+        btn.classList.add('disabled');
+        btn.disabled = true;
+      } else {
+        btn.classList.add('available');
+        btn.onclick = () => selectDate(iso, date);
+      }
+      if (date.getTime() === today.getTime()) btn.classList.add('today');
+      if (selectedDate === iso) btn.classList.add('selected');
+
+      grid.appendChild(btn);
+    }
+  }
+
+  function isoDate(date) {
+    return date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+  }
+
+  function formatDateLong(date) {
+    if (getLang() === 'ja') {
+      return monthNames()[date.getMonth()] + date.getDate() + '日 (' + dowNames()[date.getDay()] + ')';
+    }
+    return dowNames()[date.getDay()] + ', ' + monthNames()[date.getMonth()] + ' ' + date.getDate();
+  }
+
+  function selectDate(iso, dateObj) {
+    selectedDate = iso;
+    selectedSlot = null;
+    renderCalendar();
+    renderSlots(dateObj);
+  }
+
+  function renderSlots(dateObj) {
+    const list = document.getElementById('slot-list');
+    const dateLabel = document.getElementById('slots-date');
+    list.innerHTML = '';
+
+    if (!selectedDate) {
+      const lang = getLang();
+      dateLabel.textContent = lang === 'ja' ? '日付をお選びください' : 'Select a date';
+      list.innerHTML = '<div class="slots-empty">' + (lang === 'ja'
+        ? 'カレンダーから日付を選択すると、予約可能な時間が表示されます。'
+        : 'Choose a date on the calendar to view available time slots.') + '</div>';
+      return;
+    }
+
+    dateLabel.textContent = formatDateLong(dateObj);
+
+    const seed = (dateObj.getDate() * 13 + dateObj.getMonth() * 7) % TIMES.length;
+
+    TIMES.forEach((t, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'slot';
+      btn.textContent = t;
+      btn.type = 'button';
+
+      const taken = (i === seed) || (i === (seed + 3) % TIMES.length);
+      if (taken) {
+        btn.disabled = true;
+      } else {
+        btn.onclick = () => pickSlot(t);
+      }
+      list.appendChild(btn);
+    });
+  }
+
+  function pickSlot(time) {
+    selectedSlot = time;
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const dt = new Date(y, m-1, d);
+    const tzLabel = getLang() === 'ja' ? ' JST' : ' JST';
+    document.getElementById('selected-slot-display').textContent = formatDateLong(dt) + ' · ' + time + tzLabel;
+    document.getElementById('step-pick').style.display = 'none';
+    document.getElementById('step-form').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function confirmReservation() {
+    const name = document.getElementById('f-name').value;
+    const lang = getLang();
+    const reasonMapEN = { buy: 'Buying', sell: 'Selling appraisal', both: 'Both — buying and selling', advice: 'Collection advisory' };
+    const reasonMapJA = { buy: '購入', sell: '買取査定', both: '売買', advice: 'コレクション相談' };
+    const reasonMap = lang === 'ja' ? reasonMapJA : reasonMapEN;
+    const reason = reasonMap[document.getElementById('f-reason').value] || '—';
+    const interest = document.getElementById('f-interest').value;
+
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const dt = new Date(y, m-1, d);
+
+    document.getElementById('c-name').textContent = name;
+    document.getElementById('c-date').textContent = formatDateLong(dt);
+    document.getElementById('c-time').textContent = selectedSlot + ' JST';
+    document.getElementById('c-reason').textContent = reason;
+    document.getElementById('c-interest').textContent = interest;
+
+    document.getElementById('step-pick').style.display = 'none';
+    document.getElementById('step-form').classList.remove('active');
+    document.getElementById('step-done').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  // Re-render calendar/slots when language switches mid-flow
+  const langObserver = new MutationObserver(() => {
+    if (document.getElementById('page-reserve').classList.contains('active')) {
+      renderCalendar();
+      if (selectedDate) {
+        const [y, m, d] = selectedDate.split('-').map(Number);
+        renderSlots(new Date(y, m-1, d));
+      } else {
+        renderSlots();
+      }
+      updateSummaryTitle();
+    }
+  });
+  langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.section-title, .prop, .slab-cat, .access-row, .inventory-headline').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
